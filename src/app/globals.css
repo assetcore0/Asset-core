@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/*
+ * Asset Core design tokens.
+ * One palette, one radius rule: buttons are pills, cards and media are rounded-3xl, inputs are rounded-xl.
+ */
+@theme inline {
+  --color-ink: #1e1e1e;
+  --color-ink-soft: #4b4a47;
+  --color-cream: #f7f1ed;
+  --color-cream-deep: #ede4dc;
+  --color-line: #dcd3ca;
+  --color-brand: #53b154;
+  --color-brand-hover: #62c063;
+  --color-brand-mid: #3f8f58;
+  --color-brand-deep: #012f22;
+  --color-brand-deep-soft: #0a4030;
+  --color-brand-tint: #e4f1e1;
+
+  --font-display: var(--font-urbanist);
+  --font-sans: var(--font-manrope);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-mid);
+  outline-offset: 3px;
+}
+
+.on-deep :focus-visible {
+  outline-color: var(--color-brand);
+}
