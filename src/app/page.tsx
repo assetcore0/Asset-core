@@ -3,7 +3,7 @@ import { CtaBanner } from "@/components/sections/CtaBanner";
 import { HandleRow } from "@/components/sections/HandleRow";
 import { Hero } from "@/components/home/Hero/Hero";
 import { ProblemGrid } from "@/components/sections/ProblemGrid";
-import { SegmentsBento } from "@/components/sections/SegmentsBento";
+import { Segments } from "@/components/home/Segments/Segments";
 import { WhyBand } from "@/components/sections/WhyBand";
 import { handleItems, homeProblems } from "@/data/home";
 
@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <SegmentsBento />
+      <Segments />
       <HandleRow
         title="Everything your property needs, handled."
         body="Four areas of daily operations, run by one accountable team."
