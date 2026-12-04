@@ -1,16 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import { CheckCircle } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
-
-const audiences = [
-  "Housing society",
-  "Developer",
-  "Commercial or corporate",
-  "Other",
-];
+import { AudienceChoice } from "./AudienceChoice";
+import { Field, inputClass } from "./Field";
 
 type Values = {
   name: string;
@@ -37,42 +32,6 @@ function validate(v: Values): Errors {
   return e;
 }
 
-const inputClass =
-  "w-full rounded-xl border border-ink/30 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/50 focus-visible:border-brand-mid focus-visible:outline-2 focus-visible:outline-brand-mid aria-[invalid=true]:border-red-700";
-
-function Field({
-  id,
-  label,
-  helper,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  helper?: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm font-semibold">
-        {label}
-      </label>
-      {children}
-      {helper && !error && (
-        <p id={`${id}-help`} className="text-sm text-ink-soft">
-          {helper}
-        </p>
-      )}
-      {error && (
-        <p id={`${id}-error`} role="alert" className="text-sm font-medium text-red-700">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
 export function ContactForm() {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
@@ -92,9 +51,22 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div role="status" className="rounded-3xl bg-brand-tint p-8 md:p-12">
-        <CheckCircle size={44} weight="fill" className="text-brand-mid" aria-hidden />
-        <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight">
+      <motion.div
+        role="status"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-3xl bg-brand-tint p-8 md:p-12"
+      >
+        <motion.span
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.15 }}
+          className="inline-block"
+        >
+          <CheckCircle size={56} weight="fill" className="text-brand-mid" aria-hidden />
+        </motion.span>
+        <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight md:text-4xl">
           Thank you, {values.name.split(" ")[0]}.
         </h2>
         <p className="mt-3 max-w-[46ch] leading-relaxed text-ink-soft">
@@ -111,7 +83,7 @@ export function ContactForm() {
             Send another message
           </Button>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
@@ -119,8 +91,15 @@ export function ContactForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="grid gap-6 rounded-3xl bg-cream-deep p-6 md:p-10"
+      className="grid gap-6 rounded-3xl border border-ink/10 bg-cream-deep/70 p-6 md:p-10"
     >
+      <div>
+        <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
+          Tell us about your property
+        </h2>
+        <p className="mt-1.5 text-ink-soft">It only takes a minute.</p>
+      </div>
+
       <Field id="name" label="Full name" error={errors.name}>
         <input
           id="name"
@@ -165,41 +144,11 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <fieldset className="flex flex-col gap-3">
-        <legend className="text-sm font-semibold">I am a</legend>
-        <div className="flex flex-wrap gap-2.5">
-          {audiences.map((a) => (
-            <label key={a} className="cursor-pointer">
-              <input
-                type="radio"
-                name="audience"
-                value={a}
-                checked={values.audience === a}
-                onChange={() => set("audience")(a)}
-                className="peer sr-only"
-              />
-              <span
-                className={cn(
-                  "inline-block rounded-full border border-ink/30 bg-white px-5 py-2.5 text-sm font-semibold transition",
-                  "peer-checked:border-brand-deep peer-checked:bg-brand-deep peer-checked:text-cream",
-                  "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-mid",
-                )}
-              >
-                {a}
-              </span>
-            </label>
-          ))}
-        </div>
-        {errors.audience && (
-          <p role="alert" className="text-sm font-medium text-red-700">
-            {errors.audience}
-          </p>
-        )}
-      </fieldset>
+      <AudienceChoice value={values.audience} error={errors.audience} onChange={set("audience")} />
 
       <Field
         id="message"
-        label="Tell us about your property"
+        label="What do you need help with?"
         helper="Type of property, location and what you need help with."
       >
         <textarea
@@ -209,12 +158,12 @@ export function ContactForm() {
           value={values.message}
           onChange={(e) => set("message")(e.target.value)}
           aria-describedby="message-help"
-          className={inputClass}
+          className={`${inputClass} resize-none`}
         />
       </Field>
 
       <div>
-        <Button type="submit" size="lg" arrow>
+        <Button type="submit" size="lg" arrow className="w-full sm:w-auto">
           Send message
         </Button>
       </div>
