@@ -6,10 +6,10 @@ import {
   Scales,
   UserCircle,
 } from "@phosphor-icons/react/ssr";
-import type { Feature } from "@/components/sections/FeatureGrid";
+import type { IconItem } from "./types";
 import type { Step } from "@/components/services/Process/StepItems";
 
-export const societySupport: Feature[] = [
+export const societySupport: IconItem[] = [
   {
     title: "One-stop solution",
     body: "A single management partner for facility, administration and vendor coordination.",

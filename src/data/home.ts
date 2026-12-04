@@ -5,7 +5,7 @@ import {
   Wrench,
 } from "@phosphor-icons/react/ssr";
 import type { Icon } from "@phosphor-icons/react";
-import type { Problem } from "@/components/sections/ProblemGrid";
+import type { Problem } from "./types";
 
 export type Handle = {
   title: string;
