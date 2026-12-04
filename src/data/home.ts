@@ -94,3 +94,38 @@ export const homeProblems: Problem[] = [
     body: "Budgets, invoices and expenses need continuous monitoring and accountability.",
   },
 ];
+
+/** Each problem above paired with the matching "Why Asset Core" answer from the decks. */
+const problemAnswers: { title: string; body: string }[] = [
+  {
+    title: "One management system",
+    body: "All vendors coordinated through one system, with one point of ownership.",
+  },
+  {
+    title: "Strong reporting structure",
+    body: "Transparent updates on operations, expenses and service performance.",
+  },
+  {
+    title: "Dedicated property manager",
+    body: "A single accountable professional who resolves resident requests on priority.",
+  },
+  {
+    title: "Administrative expertise",
+    body: "Documentation, compliance and governance support handled professionally.",
+  },
+  {
+    title: "Proactive maintenance",
+    body: "AMC schedules and preventive checklists reviewed, so issues are caught before residents notice.",
+  },
+  {
+    title: "Cost optimisation",
+    body: "Better control over budgets while maintaining service quality.",
+  },
+];
+
+export type ProblemPair = Problem & { answer: { title: string; body: string } };
+
+export const problemPairs: ProblemPair[] = homeProblems.map((problem, i) => ({
+  ...problem,
+  answer: problemAnswers[i],
+}));
