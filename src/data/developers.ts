@@ -6,10 +6,8 @@ import {
   UserCircle,
   Wrench,
 } from "@phosphor-icons/react/ssr";
-import type { Problem } from "@/components/sections/ProblemGrid";
-import type { Feature } from "@/components/sections/FeatureGrid";
-import type { Pillar } from "@/components/sections/PillarTiles";
-import type { Step } from "@/components/sections/ProcessSteps";
+import type { Step } from "@/components/services/Process/StepItems";
+import type { IconItem, Problem } from "./types";
 
 export const developerProblems: Problem[] = [
   {
@@ -30,7 +28,7 @@ export const developerProblems: Problem[] = [
   },
 ];
 
-export const developerSupport: Feature[] = [
+export const developerSupport: IconItem[] = [
   {
     title: "Pre-possession maintenance",
     body: "Common areas, utilities, equipment and systems checked and prepared before possession begins.",
@@ -58,7 +56,7 @@ export const developerSupport: Feature[] = [
   },
 ];
 
-export const developerPillars: Pillar[] = [
+export const developerPillars: IconItem[] = [
   {
     title: "Ready before day one",
     body: "All systems, services and infrastructure verified and prepared before possession.",

@@ -25,3 +25,8 @@ export const navItems: NavItem[] = [
   },
   { label: "Contact", href: "/contact" },
 ];
+
+/** Home matches exactly; every other item also matches its sub-pages. */
+export function isActivePath(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}

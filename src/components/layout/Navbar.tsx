@@ -3,195 +3,120 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { CaretDown, List, X } from "@phosphor-icons/react";
-import { navItems } from "@/data/nav";
+import { useEffect, useState } from "react";
+import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import { site } from "@/data/site";
 import { Button } from "@/components/ui/Button";
+import { useScrolled } from "@/lib/useScrolled";
 import { cn } from "@/lib/cn";
+import { DesktopLinks } from "./nav/DesktopLinks";
+import { MenuToggle } from "./nav/MenuToggle";
+import { MobileMenu } from "./nav/MobileMenu";
 
+/**
+ * Floating glass bar. It gets a little shorter and more solid once you scroll.
+ * Below 1024px the links move into a full-screen menu.
+ */
 export function Navbar() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const servicesRef = useRef<HTMLLIElement>(null);
+  const scrolled = useScrolled(12);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.3 });
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  // The menu is open only on the page where it was opened, so changing page closes it by itself.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const menuOpen = openAt === pathname;
+  const closeMenu = () => setOpenAt(null);
 
-  // Close the services dropdown on outside click or Escape.
+  // Lock page scroll behind the menu, close on Escape, and close if the window grows to desktop.
   useEffect(() => {
-    if (!servicesOpen) return;
-    const onClick = (e: MouseEvent) => {
-      if (!servicesRef.current?.contains(e.target as Node)) setServicesOpen(false);
-    };
+    if (!menuOpen) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setServicesOpen(false);
+      if (e.key === "Escape") setOpenAt(null);
     };
-    document.addEventListener("mousedown", onClick);
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => {
+      if (mql.matches) setOpenAt(null);
+    };
     document.addEventListener("keydown", onKey);
+    mql.addEventListener("change", onResize);
     return () => {
-      document.removeEventListener("mousedown", onClick);
+      root.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
+      mql.removeEventListener("change", onResize);
     };
-  }, [servicesOpen]);
-
-  const closeAll = () => {
-    setMenuOpen(false);
-    setServicesOpen(false);
-  };
+  }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex h-[68px] w-full max-w-7xl items-center justify-between px-5 md:px-8"
-      >
-        <Link href="/" onClick={closeAll} aria-label={`${site.fullName}, home`}>
-          <Image
-            src="/brand/logo.png"
-            alt={site.fullName}
-            width={903}
-            height={201}
-            priority
-            className="h-9 w-auto"
-          />
-        </Link>
-
-        {/* Desktop links */}
-        <ul className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) =>
-            item.children ? (
-              <li
-                key={item.href}
-                ref={servicesRef}
-                className="relative"
-                onMouseEnter={() => setServicesOpen(true)}
-                onMouseLeave={() => setServicesOpen(false)}
-              >
-                <div className="flex items-center">
-                  <Link
-                    href={item.href}
-                    onClick={closeAll}
-                    className={cn(
-                      "rounded-full py-2 pl-4 pr-1 text-sm font-semibold transition hover:text-brand-mid",
-                      isActive(item.href) && "text-brand-mid",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                  <button
-                    type="button"
-                    aria-label="Toggle services menu"
-                    aria-expanded={servicesOpen}
-                    aria-controls="services-menu"
-                    onClick={() => setServicesOpen((o) => !o)}
-                    className="rounded-full p-2 transition hover:text-brand-mid"
-                  >
-                    <CaretDown
-                      size={14}
-                      weight="bold"
-                      className={cn("transition", servicesOpen && "rotate-180")}
-                    />
-                  </button>
-                </div>
-                {servicesOpen && (
-                  <ul
-                    id="services-menu"
-                    className="absolute left-0 top-full w-72 rounded-3xl border border-line bg-cream p-2 shadow-[0_16px_40px_-16px_rgba(1,47,34,0.25)]"
-                  >
-                    {item.children.map((child) => (
-                      <li key={child.href}>
-                        <Link
-                          href={child.href}
-                          onClick={closeAll}
-                          className="block rounded-2xl px-4 py-3 transition hover:bg-brand-tint"
-                        >
-                          <span className="block text-sm font-semibold">
-                            {child.label}
-                          </span>
-                          <span className="block text-sm text-ink-soft">
-                            {child.description}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ) : (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={cn(
-                    "rounded-full px-4 py-2 text-sm font-semibold transition hover:text-brand-mid",
-                    isActive(item.href) && "text-brand-mid",
-                  )}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ),
+    <MotionConfig reducedMotion="user">
+      {/* The header ignores the pointer so the gaps around the floating bar never block clicks. */}
+      <header className="pointer-events-none sticky top-0 z-50 px-3 pt-3 sm:px-5">
+        <div
+          className={cn(
+            "pointer-events-auto relative z-10 mx-auto max-w-6xl rounded-full border backdrop-blur-xl transition-[background-color,box-shadow,border-color] duration-300",
+            menuOpen
+              ? "border-transparent bg-cream"
+              : scrolled
+                ? "border-ink/10 bg-cream/90 shadow-[0_12px_40px_-14px_rgba(1,47,34,0.3)]"
+                : "border-ink/5 bg-cream/70",
           )}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <Button href={site.ctaHref} className="hidden sm:inline-flex">
-            {site.ctaLabel}
-          </Button>
-          <button
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((o) => !o)}
-            className="rounded-full p-2.5 transition hover:bg-ink/5 lg:hidden"
+        >
+          <nav
+            aria-label="Main"
+            className={cn(
+              "flex items-center justify-between pl-5 pr-2 transition-[height] duration-300 lg:pl-7",
+              scrolled ? "h-14 lg:h-[68px]" : "h-16 lg:h-[76px]",
+            )}
           >
-            {menuOpen ? <X size={24} /> : <List size={24} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div id="mobile-menu" className="border-t border-line bg-cream lg:hidden">
-          <ul className="mx-auto flex max-w-7xl flex-col px-5 py-4 md:px-8">
-            {navItems.map((item) => (
-              <li key={item.href} className="border-b border-line last:border-0">
-                <Link
-                  href={item.href}
-                  onClick={closeAll}
-                  className="block py-3.5 text-base font-semibold"
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-                {item.children && (
-                  <ul className="mb-3 ml-3 border-l border-line pl-4">
-                    {item.children.map((child) => (
-                      <li key={child.href}>
-                        <Link
-                          href={child.href}
-                          onClick={closeAll}
-                          className="block py-2 text-sm text-ink-soft"
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+            <Link href="/" onClick={closeMenu} aria-label={`${site.fullName}, home`}>
+              {/* Phones get just the icon. From 640px up the full logo with its tagline. */}
+              <Image
+                src="/brand/logo-icon.png"
+                alt=""
+                width={200}
+                height={201}
+                priority
+                className="h-10 w-auto sm:hidden"
+              />
+              <Image
+                src="/brand/logo.png"
+                alt={site.fullName}
+                width={903}
+                height={201}
+                sizes="(min-width: 1024px) 230px, 190px"
+                className={cn(
+                  "hidden w-auto transition-[height] duration-300 sm:block",
+                  scrolled ? "h-11 lg:h-12" : "h-11 lg:h-14",
                 )}
-              </li>
-            ))}
-            <li className="pt-4">
-              <Button href={site.ctaHref} size="lg" className="w-full">
+              />
+            </Link>
+
+            <DesktopLinks />
+
+            <div className="flex items-center gap-2">
+              <Button href={site.ctaHref} arrow className="hidden sm:inline-flex">
                 {site.ctaLabel}
               </Button>
-            </li>
-          </ul>
+              <MenuToggle
+                open={menuOpen}
+                onClick={() => setOpenAt(menuOpen ? null : pathname)}
+              />
+            </div>
+          </nav>
+
+          {/* Reading progress along the bottom edge. Inset past the rounded corners, so the bar needs no overflow clipping and the dropdown can hang below it. */}
+          <motion.div
+            aria-hidden
+            style={{ scaleX: progress }}
+            className="absolute inset-x-8 bottom-0 hidden h-0.5 origin-left rounded-full bg-brand lg:block"
+          />
         </div>
-      )}
-    </header>
+
+        <MobileMenu open={menuOpen} onNavigate={closeMenu} />
+      </header>
+    </MotionConfig>
   );
 }

@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
+import { DevelopersHero } from "@/components/developers/Hero/DevelopersHero";
+import { Pillars } from "@/components/developers/Pillars/Pillars";
+import { Pressure } from "@/components/developers/Pressure/Pressure";
+import { Support } from "@/components/developers/Support/Support";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { FeatureGrid } from "@/components/sections/FeatureGrid";
-import { ImageList } from "@/components/sections/ImageList";
-import { ManageColumns } from "@/components/sections/ManageColumns";
-import { PageHero } from "@/components/sections/PageHero";
-import { PillarTiles } from "@/components/sections/PillarTiles";
-import { ProblemGrid } from "@/components/sections/ProblemGrid";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import {
-  developerExecution,
-  developerManage,
-  developerPillars,
-  developerProblems,
-  developerProcess,
-  developerSupport,
-} from "@/data/developers";
-import { site } from "@/data/site";
+import { Process } from "@/components/services/Process/Process";
+import { Scope } from "@/components/services/Scope/Scope";
+import { developerManage, developerProcess } from "@/data/developers";
 
 export const metadata: Metadata = {
   title: "Pre-possession management for developers",
@@ -26,40 +17,18 @@ export const metadata: Metadata = {
 export default function DevelopersPage() {
   return (
     <>
-      <PageHero
-        title="Your building, operationally ready before residents arrive."
-        subtitle="Pre-possession maintenance, a dedicated manager and a clean handover to the society."
-        primary={{ label: site.ctaLabel, href: site.ctaHref }}
-        secondary={{ label: "See our approach", href: "#approach" }}
-        image={{
-          src: "/images/hero-towers.jpg",
-          alt: "New residential towers ready for possession",
-        }}
+      <DevelopersHero />
+      <Pressure />
+      <Support />
+      <Pillars />
+      <Scope
+        groups={developerManage}
+        body="Administration and facilities for your project, handled by one team."
       />
-      <ProblemGrid
-        title="Possession day is fixed. Operational readiness is not."
-        items={developerProblems}
-      />
-      <FeatureGrid title="We get your building ready." items={developerSupport} />
-      <PillarTiles
-        title="Built ready. Handed over right."
-        body="Every system, space and service prepared so your project is operational from day one."
-        items={developerPillars}
-      />
-      <ImageList
-        title="Excellence happens on the ground."
-        items={developerExecution}
-        image={{
-          src: "/images/possession.jpg",
-          alt: "Buyers reviewing a possession checklist",
-        }}
-      />
-      <ManageColumns groups={developerManage} />
-      <ProcessSteps
-        id="approach"
-        title="A process built around your possession timeline."
-        steps={developerProcess}
-      />
+      {/* The hero's "See our approach" button jumps here. */}
+      <div id="approach" className="scroll-mt-20">
+        <Process title="A process built around your possession timeline." steps={developerProcess} />
+      </div>
       <CtaBanner
         title="One day to hand over, done right."
         body="Your project took years to build. Let us make the handover clean and complete."

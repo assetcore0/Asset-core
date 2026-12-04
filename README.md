@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Asset Core
 
-## Getting Started
+Marketing website for **Asset Core Property Management**, which provides integrated facility management for housing societies, developers and commercial properties in Pune, Maharashtra.
 
-First, run the development server:
+## Tech stack
+
+- [Next.js](https://nextjs.org) 16 (App Router) with React 19 and TypeScript
+- Tailwind CSS 4
+- [`motion`](https://motion.dev) for animations
+- [Phosphor Icons](https://phosphoricons.com)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script          | What it does                    |
+| --------------- | ------------------------------- |
+| `npm run dev`   | Start the development server    |
+| `npm run build` | Create a production build       |
+| `npm run start` | Serve the production build      |
+| `npm run lint`  | Run ESLint                      |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
 
-## Learn More
+| Route                  | Purpose                              |
+| ---------------------- | ------------------------------------ |
+| `/`                    | Home                                 |
+| `/about`               | About the company                    |
+| `/services`            | Services overview                    |
+| `/services/societies`  | Services for housing societies       |
+| `/services/developers` | Services for developers              |
+| `/contact`             | Contact page with enquiry form       |
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+public/
+  brand/            Logo and icon
+  images/           Photography used across pages
+src/
+  app/              Routes, layout and global styles
+  components/
+    forms/          ContactForm
+    layout/         Navbar, Footer
+    sections/       Reusable page sections (hero, grids, CTA banner, ...)
+    ui/             Primitives (Button, Container, Section, Reveal, ...)
+  data/             All site copy and content, one file per page or topic
+  lib/              Small helpers (cn)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Page copy lives in `src/data/`, so most text changes do not require touching components. Company-wide facts (name, tagline, contact details, CTA label) are in [`src/data/site.ts`](src/data/site.ts).
 
-## Deploy on Vercel
+## Open items
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Contact details:** `site.contact` in `src/data/site.ts` is empty. Empty values are hidden in the UI until real phone, email and address are added.
+- **Contact form backend:** the form in `src/components/forms/ContactForm.tsx` is frontend-only and does not submit anywhere yet.
+- **Logo:** `public/brand/` holds raster PNGs. Replace them with an SVG when available.
+- **Brand colour:** the mid-green `#3F8F58` in `src/app/globals.css` is an estimate and should be confirmed against the brand palette.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes for contributors
+
+This project uses a Next.js version with breaking changes from older releases. See [AGENTS.md](AGENTS.md) and the docs in `node_modules/next/dist/docs/` before changing framework-level code.

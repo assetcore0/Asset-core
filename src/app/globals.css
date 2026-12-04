@@ -21,6 +21,58 @@
   --font-sans: var(--font-manrope);
 }
 
+/* Motion for the closing call to action. All CSS, so it also runs on phones. */
+@theme {
+  --animate-cta-ping: cta-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-cta-shine: cta-shine 3.4s ease-in-out infinite;
+  --animate-cta-nudge: cta-nudge 1.6s ease-in-out infinite;
+  --animate-cta-marquee: cta-marquee 45s linear infinite;
+  --animate-about-zoom: about-zoom 18s ease-in-out infinite alternate;
+
+  @keyframes cta-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    75%,
+    100% {
+      transform: scale(1.25, 1.6);
+      opacity: 0;
+    }
+  }
+  @keyframes cta-shine {
+    0% {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+    55%,
+    100% {
+      transform: translateX(400%) skewX(-20deg);
+    }
+  }
+  @keyframes cta-nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+  }
+  @keyframes about-zoom {
+    from {
+      transform: scale(1) translate(0, 0);
+    }
+    to {
+      transform: scale(1.1) translate(-1.5%, -1.5%);
+    }
+  }
+  @keyframes cta-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -29,6 +81,37 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/*
+ * Scrollbar in the brand colours. The track blends into the page; the thumb is a slim green pill
+ * (the border around it is the track colour, so it looks inset) that darkens as you grab it.
+ * Chrome, Edge and Safari read the -webkit rules; Firefox reads scrollbar-color. Phones keep their own.
+ */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-mid);
+  border: 3px solid var(--color-cream-deep);
+  border-radius: 999px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand);
+}
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-brand-deep);
+}
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand-mid) var(--color-cream-deep);
   }
 }
 
