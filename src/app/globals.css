@@ -27,6 +27,7 @@
   --animate-cta-shine: cta-shine 3.4s ease-in-out infinite;
   --animate-cta-nudge: cta-nudge 1.6s ease-in-out infinite;
   --animate-cta-marquee: cta-marquee 45s linear infinite;
+  --animate-about-zoom: about-zoom 18s ease-in-out infinite alternate;
 
   @keyframes cta-ping {
     0% {
@@ -55,6 +56,14 @@
     }
     50% {
       transform: translateX(5px);
+    }
+  }
+  @keyframes about-zoom {
+    from {
+      transform: scale(1) translate(0, 0);
+    }
+    to {
+      transform: scale(1.1) translate(-1.5%, -1.5%);
     }
   }
   @keyframes cta-marquee {
