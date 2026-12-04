@@ -4,7 +4,7 @@ import { Handle } from "@/components/home/Handle/Handle";
 import { Hero } from "@/components/home/Hero/Hero";
 import { Problems } from "@/components/home/Problems/Problems";
 import { Segments } from "@/components/home/Segments/Segments";
-import { WhyBand } from "@/components/sections/WhyBand";
+import { Why } from "@/components/home/Why/Why";
 
 export default function HomePage() {
   return (
@@ -14,7 +14,7 @@ export default function HomePage() {
       <Handle />
       <Audience />
       <Problems />
-      <WhyBand />
+      <Why />
       <CtaBanner />
     </>
   );
