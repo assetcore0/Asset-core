@@ -1,26 +1,16 @@
 import { AudienceSplit } from "@/components/sections/AudienceSplit";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { HandleRow } from "@/components/sections/HandleRow";
-import { PageHero } from "@/components/sections/PageHero";
+import { Hero } from "@/components/home/Hero/Hero";
 import { ProblemGrid } from "@/components/sections/ProblemGrid";
 import { SegmentsBento } from "@/components/sections/SegmentsBento";
 import { WhyBand } from "@/components/sections/WhyBand";
 import { handleItems, homeProblems } from "@/data/home";
-import { site } from "@/data/site";
 
 export default function HomePage() {
   return (
     <>
-      <PageHero
-        title="Effortless management. Better community living."
-        subtitle="Integrated facility management for housing societies, developers and commercial properties across Pune."
-        primary={{ label: site.ctaLabel, href: site.ctaHref }}
-        secondary={{ label: "Explore services", href: "/services" }}
-        image={{
-          src: "/images/hero-society.jpg",
-          alt: "Residential towers managed by Asset Core",
-        }}
-      />
+      <Hero />
       <SegmentsBento />
       <HandleRow
         title="Everything your property needs, handled."
