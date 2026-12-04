@@ -4,29 +4,67 @@ import {
   Wallet,
   Wrench,
 } from "@phosphor-icons/react/ssr";
+import type { Icon } from "@phosphor-icons/react";
 import type { Problem } from "@/components/sections/ProblemGrid";
-import type { Handle } from "@/components/sections/HandleRow";
+
+export type Handle = {
+  title: string;
+  body: string;
+  icon: Icon;
+  /** What this area covers day to day. Taken from the "What we manage" pages of the decks. */
+  points: string[];
+};
 
 export const handleItems: Handle[] = [
   {
     title: "Budget planning and cost control",
     body: "Structured financial planning for sustainable operations.",
     icon: Wallet,
+    points: [
+      "Annual budget planning",
+      "Invoice verification",
+      "Expense monitoring",
+      "AMC cost tracking",
+      "Cost optimisation without cutting service quality",
+    ],
   },
   {
     title: "Vendor management",
     body: "Selection, supervision and accountability of service partners.",
     icon: Handshake,
+    points: [
+      "Vendor onboarding",
+      "Performance tracking",
+      "Escalation management",
+      "Supervision and accountability",
+      "All vendors under one management system",
+    ],
   },
   {
     title: "Maintenance and facilities",
     body: "Smooth daily operations and upkeep of common infrastructure.",
     icon: Wrench,
+    points: [
+      "Security management",
+      "Housekeeping supervision",
+      "Technical maintenance scheduling",
+      "AMC management and tracking",
+      "Common area inspections",
+      "Preventive maintenance planning",
+    ],
   },
   {
     title: "Administrative management",
     body: "Documentation, compliance and resident communication support.",
     icon: ClipboardText,
+    points: [
+      "Resident communication support",
+      "Society documentation",
+      "Compliance and regulatory assistance",
+      "Committee coordination",
+      "Meeting and record management",
+      "Bye-law and governance assistance",
+    ],
   },
 ];
 

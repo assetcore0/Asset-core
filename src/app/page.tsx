@@ -1,22 +1,18 @@
 import { AudienceSplit } from "@/components/sections/AudienceSplit";
 import { CtaBanner } from "@/components/sections/CtaBanner";
-import { HandleRow } from "@/components/sections/HandleRow";
+import { Handle } from "@/components/home/Handle/Handle";
 import { Hero } from "@/components/home/Hero/Hero";
 import { ProblemGrid } from "@/components/sections/ProblemGrid";
 import { Segments } from "@/components/home/Segments/Segments";
 import { WhyBand } from "@/components/sections/WhyBand";
-import { handleItems, homeProblems } from "@/data/home";
+import { homeProblems } from "@/data/home";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Segments />
-      <HandleRow
-        title="Everything your property needs, handled."
-        body="Four areas of daily operations, run by one accountable team."
-        items={handleItems}
-      />
+      <Handle />
       <AudienceSplit />
       <ProblemGrid
         title="Property management should not be a second job."
