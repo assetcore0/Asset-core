@@ -2,8 +2,16 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { servicesManage } from "@/data/services";
 import { ScopePanel } from "./ScopePanel";
+import type { ScopeGroup } from "./ScopeItems";
 
-export function Scope() {
+/** Admin and facility checklists. Defaults to the shared scope; the society and developer pages pass their own. */
+export function Scope({
+  groups = servicesManage,
+  body = "The same two areas sit under both services: administration and facilities.",
+}: {
+  groups?: readonly [ScopeGroup, ScopeGroup];
+  body?: string;
+}) {
   return (
     <Section>
       <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
@@ -11,10 +19,10 @@ export function Scope() {
       </p>
       <SectionHeading
         title="End to end. Nothing left unmanaged."
-        body="The same two areas sit under both services: administration and facilities."
+        body={body}
       />
       <div className="mt-12 grid gap-5 lg:grid-cols-2 lg:gap-6">
-        {servicesManage.map((group, i) => (
+        {groups.map((group, i) => (
           <ScopePanel key={group.title} group={group} dark={i === 1} />
         ))}
       </div>

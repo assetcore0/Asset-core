@@ -7,8 +7,7 @@ import {
   UserCircle,
 } from "@phosphor-icons/react/ssr";
 import type { Feature } from "@/components/sections/FeatureGrid";
-import type { DayStep } from "@/components/sections/DayGrid";
-import type { Step } from "@/components/sections/ProcessSteps";
+import type { Step } from "@/components/services/Process/StepItems";
 
 export const societySupport: Feature[] = [
   {
@@ -40,41 +39,6 @@ export const societySupport: Feature[] = [
     title: "Society initial set-up",
     body: "Support during society formation, committee transition and operational planning.",
     icon: FlagBanner,
-  },
-];
-
-export const societyDay: DayStep[] = [
-  {
-    title: "Morning briefing and staff attendance",
-    body: "We start with attendance, task allocation and a review of pending issues.",
-  },
-  {
-    title: "Property inspection",
-    body: "Our manager inspects common areas, facilities and ongoing maintenance.",
-  },
-  {
-    title: "Vendor coordination",
-    body: "We coordinate with service providers, track progress and ensure timely delivery.",
-  },
-  {
-    title: "Resident request resolution",
-    body: "We respond to requests quickly and resolve complaints on priority.",
-  },
-  {
-    title: "Preventive maintenance review",
-    body: "We review AMC schedules and follow checklists to prevent breakdowns.",
-  },
-  {
-    title: "Documentation and compliance",
-    body: "We keep records, compliance documents and regulatory requirements up to date.",
-  },
-  {
-    title: "Committee updates",
-    body: "We share updates, discuss pending items and align on priorities.",
-  },
-  {
-    title: "Daily reporting and follow-up",
-    body: "We close the day with reports and follow-ups so nothing falls through.",
   },
 ];
 
