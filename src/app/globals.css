@@ -21,6 +21,49 @@
   --font-sans: var(--font-manrope);
 }
 
+/* Motion for the closing call to action. All CSS, so it also runs on phones. */
+@theme {
+  --animate-cta-ping: cta-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-cta-shine: cta-shine 3.4s ease-in-out infinite;
+  --animate-cta-nudge: cta-nudge 1.6s ease-in-out infinite;
+  --animate-cta-marquee: cta-marquee 45s linear infinite;
+
+  @keyframes cta-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    75%,
+    100% {
+      transform: scale(1.25, 1.6);
+      opacity: 0;
+    }
+  }
+  @keyframes cta-shine {
+    0% {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+    55%,
+    100% {
+      transform: translateX(400%) skewX(-20deg);
+    }
+  }
+  @keyframes cta-nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+  }
+  @keyframes cta-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
