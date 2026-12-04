@@ -1,4 +1,4 @@
-import { AudienceSplit } from "@/components/sections/AudienceSplit";
+import { Audience } from "@/components/home/Audience/Audience";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Handle } from "@/components/home/Handle/Handle";
 import { Hero } from "@/components/home/Hero/Hero";
@@ -13,7 +13,7 @@ export default function HomePage() {
       <Hero />
       <Segments />
       <Handle />
-      <AudienceSplit />
+      <Audience />
       <ProblemGrid
         title="Property management should not be a second job."
         items={homeProblems}
