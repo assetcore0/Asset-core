@@ -70,35 +70,37 @@ export async function POST(req: Request) {
     return json({ error: "Please check the form and try again.", fields: errors }, 400);
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.BREVO_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !to || !from) {
-    console.error("Contact form: RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL is not set.");
+    console.error("Contact form: BREVO_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL is not set.");
     return json({ error: "We couldn't send your message right now. Please try again later." }, 500);
   }
 
   const mail = buildEnquiryEmail(values, new Date());
   try {
-    const res = await fetch("https://api.resend.com/emails", {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        from: `Asset Core Website <${from}>`,
-        to: to.split(",").map((s) => s.trim()),
-        reply_to: values.email,
+        // The address must be our verified sender (mail from anyone else's address is rejected as spoofed);
+        // only the display name shows the customer, and Reply-To below sends answers to them.
+        sender: { name: `${values.name.replace(/[^\p{L}\p{N} .'-]/gu, "")} (website)`, email: from },
+        to: to.split(",").map((email) => ({ email: email.trim() })),
+        replyTo: { email: values.email, name: values.name },
         subject: mail.subject,
-        html: mail.html,
-        text: mail.text,
+        htmlContent: mail.html,
+        textContent: mail.text,
       }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
-      console.error("Contact form: Resend rejected the mail", res.status, await res.text());
+      console.error("Contact form: Brevo rejected the mail", res.status, await res.text());
       return json({ error: "We couldn't send your message right now. Please try again later." }, 502);
     }
   } catch (err) {
-    console.error("Contact form: could not reach Resend", err);
+    console.error("Contact form: could not reach Brevo", err);
     return json({ error: "We couldn't send your message right now. Please try again later." }, 502);
   }
 

@@ -30,7 +30,11 @@ export function buildEnquiryEmail(v: ContactValues, receivedAt: Date) {
       </table>
       <p style="margin:20px 0 6px;color:#6b6a67;font-size:13px">Message</p>
       <div style="background:#f7f1ed;border-radius:12px;padding:16px;color:#1e1e1e;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(v.message)}</div>
-      <p style="margin:24px 0 0;color:#6b6a67;font-size:12px">Received ${esc(when)} (IST) via the website contact form. Reply to this mail to answer ${esc(v.name)} directly.</p>
+      <table role="presentation" style="margin:22px 0 0;border-collapse:collapse"><tr>
+        <td style="padding-right:10px"><a href="mailto:${esc(v.email)}?subject=${encodeURIComponent("Re: your enquiry to Asset Core")}" style="display:inline-block;background:#53b154;color:#1e1e1e;text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px">Reply to ${esc(v.name.split(" ")[0])}</a></td>
+        <td><a href="tel:${esc(tel)}" style="display:inline-block;border:1px solid #1e1e1e;color:#1e1e1e;text-decoration:none;font-weight:700;font-size:14px;padding:11px 22px;border-radius:999px">Call ${esc(v.name.split(" ")[0])}</a></td>
+      </tr></table>
+      <p style="margin:24px 0 0;color:#6b6a67;font-size:12px">Received ${esc(when)} (IST) via the website contact form. Use the buttons above, or reply to this mail, to answer ${esc(v.name)}.</p>
     </div>
   </div>
 </body></html>`;
