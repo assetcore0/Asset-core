@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/Image";
 import { CheckCircle } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { audiences } from "@/data/audience";

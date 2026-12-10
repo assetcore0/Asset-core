@@ -20,6 +20,8 @@ export function Why() {
       {/* The logo's three bars, large and faint. Left out on small screens. */}
       <Image
         src="/brand/logo-icon.png"
+        loading="eager"
+        fetchPriority="high"
         alt=""
         width={213}
         height={200}

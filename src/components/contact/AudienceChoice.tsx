@@ -3,13 +3,15 @@
 import { Briefcase, Buildings, DotsThreeCircle, Key } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
+import { AUDIENCES } from "@/lib/contact";
 
-export const audienceOptions: { label: string; icon: Icon }[] = [
-  { label: "Housing society", icon: Buildings },
-  { label: "Developer", icon: Key },
-  { label: "Commercial or corporate", icon: Briefcase },
-  { label: "Other", icon: DotsThreeCircle },
-];
+const icons: Record<(typeof AUDIENCES)[number], Icon> = {
+  "Housing society": Buildings,
+  Developer: Key,
+  "Commercial or corporate": Briefcase,
+  Other: DotsThreeCircle,
+};
+export const audienceOptions = AUDIENCES.map((label) => ({ label, icon: icons[label] }));
 
 /** "I am a" as four large tiles. Real radio buttons underneath, so keyboard and screen readers work as before. */
 export function AudienceChoice({

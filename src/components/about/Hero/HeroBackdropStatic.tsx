@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Image";
 import { heroSlides } from "@/data/about";
 
 /** One still photo under a deep-green wash. Used on phones and tablets, and while the slideshow loads. */
@@ -10,7 +10,6 @@ export function HeroBackdropStatic() {
         src={first.src}
         alt=""
         fill
-        priority
         sizes="100vw"
         className="object-cover"
       />

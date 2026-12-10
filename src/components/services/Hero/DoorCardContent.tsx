@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Image";
 import { ArrowRight, Check } from "@phosphor-icons/react/ssr";
 import type { Audience } from "@/data/audience";
 

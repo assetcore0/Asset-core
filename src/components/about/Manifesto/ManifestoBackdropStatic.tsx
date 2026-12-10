@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Image";
 
 export const ringSizes = [22, 38, 56] as const; // rem
 

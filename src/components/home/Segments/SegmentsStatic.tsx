@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Image";
 import { GraduationCap } from "@phosphor-icons/react/ssr";
 import { segments } from "@/data/segments";
 import { cn } from "@/lib/cn";

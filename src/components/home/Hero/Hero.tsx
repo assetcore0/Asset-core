@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
@@ -40,7 +40,6 @@ export function Hero() {
               src="/images/hero-society.jpg"
               alt="Residential towers managed by Asset Core"
               fill
-              priority
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
