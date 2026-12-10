@@ -36,6 +36,8 @@ export function Footer() {
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Image
               src="/brand/logo.png"
+              loading="eager"
+              fetchPriority="high"
               alt={site.fullName}
               width={903}
               height={201}

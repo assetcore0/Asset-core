@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { StackedHeadline } from "@/components/ui/StackedHeadline/StackedHeadline";
@@ -21,7 +21,6 @@ export function SocietiesHero() {
           src="/images/hero-society.jpg"
           alt=""
           fill
-          priority
           sizes="100vw"
           className="object-cover lg:animate-about-zoom"
         />

@@ -78,11 +78,14 @@ export function Navbar() {
                 alt=""
                 width={200}
                 height={201}
-                priority
+                loading="eager"
+                fetchPriority="high"
                 className="h-10 w-auto sm:hidden"
               />
               <Image
                 src="/brand/logo.png"
+                loading="eager"
+                fetchPriority="high"
                 alt={site.fullName}
                 width={903}
                 height={201}

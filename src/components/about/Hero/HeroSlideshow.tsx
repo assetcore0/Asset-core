@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/Image";
 import { heroSlides } from "@/data/about";
 import { cn } from "@/lib/cn";
 
@@ -28,7 +28,6 @@ export default function HeroSlideshow() {
             src={slide.src}
             alt=""
             fill
-            priority={i === 0}
             sizes="100vw"
             className="animate-about-zoom object-cover"
           />

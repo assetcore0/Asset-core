@@ -12,18 +12,18 @@ Marketing website for **Asset Core Property Management**, which provides integra
 ## Getting started
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Script          | What it does                    |
 | --------------- | ------------------------------- |
-| `npm run dev`   | Start the development server    |
-| `npm run build` | Create a production build       |
-| `npm run start` | Serve the production build      |
-| `npm run lint`  | Run ESLint                      |
+| `pnpm dev`      | Start the development server    |
+| `pnpm build`    | Create a production build       |
+| `pnpm start`    | Serve the production build      |
+| `pnpm lint`     | Run ESLint                      |
 
 ## Pages
 

@@ -15,6 +15,7 @@ type Props = {
   variant?: Variant;
   size?: "md" | "lg";
   arrow?: boolean;
+  disabled?: boolean;
   className?: string;
   children: React.ReactNode;
 } & (
@@ -26,6 +27,7 @@ export function Button({
   variant = "primary",
   size = "md",
   arrow = false,
+  disabled = false,
   className,
   children,
   href,
@@ -33,7 +35,7 @@ export function Button({
   onClick,
 }: Props) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition duration-200 active:translate-y-px active:scale-[0.98]",
+    "inline-flex items-center disabled:cursor-not-allowed disabled:opacity-60 justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition duration-200 active:translate-y-px active:scale-[0.98]",
     size === "lg" ? "px-7 py-3.5 text-base" : "px-5 py-2.5 text-sm",
     variants[variant],
     className,
@@ -53,7 +55,7 @@ export function Button({
     );
   }
   return (
-    <button type={type} onClick={onClick} className={classes}>
+    <button type={type} onClick={onClick} disabled={disabled} className={classes}>
       {content}
     </button>
   );
