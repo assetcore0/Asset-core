@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbs, servicePage } from "@/lib/seo";
+import { breadcrumbs, servicePage, pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Process } from "@/components/services/Process/Process";
@@ -9,12 +9,13 @@ import { SocietiesHero } from "@/components/societies/Hero/SocietiesHero";
 import { Support } from "@/components/societies/Support/Support";
 import { societyManage, societyProcess } from "@/data/societies";
 
+const title = "Property management for housing societies";
+const description = "A dedicated property manager for facilities, vendors and administration in housing societies.";
+
 export const metadata: Metadata = {
-  alternates: { canonical: "/services/societies" },
-  openGraph: { url: "/services/societies", images: ["/opengraph-image.jpg"] },
-  title: "Property management for housing societies",
-  description:
-    "A dedicated property manager for facilities, vendors and administration in housing societies.",
+  title,
+  description,
+  ...pageMeta("/services/societies", title, description),
 };
 
 export default function SocietiesPage() {

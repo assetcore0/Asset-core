@@ -5,7 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Preloader } from "@/components/layout/Preloader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/data/site";
-import { abs } from "@/lib/seo";
+import { abs, ogImage } from "@/lib/seo";
 import "./globals.css";
 
 const urbanist = Urbanist({
@@ -50,8 +50,18 @@ export const metadata: Metadata = {
     siteName: site.fullName,
     title: `${site.fullName} | Integrated facility management in ${site.city}`,
     description: site.description,
+    images: [ogImage],
   },
-  twitter: { card: "summary_large_image" },
+  // X (Twitter). Without a handle there is no "site" value; add one here when the account exists.
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.fullName} | Integrated facility management in ${site.city}`,
+    description: site.description,
+    images: [{ url: ogImage.url, alt: ogImage.alt }],
+  },
+  // iOS home screen title and Android/PWA colour.
+  appleWebApp: { title: site.name, capable: true, statusBarStyle: "default" },
+  formatDetection: { telephone: true, email: true, address: true },
   title: {
     default: `${site.fullName} | Integrated facility management in ${site.city}`,
     template: `%s | ${site.name}`,

@@ -38,6 +38,30 @@ export const pages = [
   },
 ] as const;
 
+/** Share image used by every social platform (Facebook, WhatsApp, LinkedIn, X, Reddit, Telegram, Slack...). 1200x630 is the size they all accept. */
+export const ogImage = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Asset Core Property Management: effortless management, better community living. Integrated facility management in Pune.",
+};
+
+/** Canonical, Open Graph (Facebook, WhatsApp, LinkedIn, Reddit...) and X/Twitter tags for one page, so every platform shows that page's own title and text. */
+export function pageMeta(path: string, title: string, description: string) {
+  const full = path === "/" ? title : `${title} | ${site.name}`;
+  return {
+    alternates: { canonical: path },
+    openGraph: { type: "website" as const, url: path, title: full, description, images: [ogImage] },
+    twitter: {
+      card: "summary_large_image" as const,
+      title: full,
+      description,
+      images: [{ url: ogImage.url, alt: ogImage.alt }],
+    },
+  };
+}
+
 export const abs = (path: string) => `${site.url}${path === "/" ? "" : path}`;
 
 /** BreadcrumbList for a path, built from `pages`. */

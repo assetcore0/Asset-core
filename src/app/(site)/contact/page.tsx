@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbs } from "@/lib/seo";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactHero } from "@/components/contact/ContactHero";
@@ -7,11 +7,13 @@ import { ContactInfo } from "@/components/contact/ContactInfo";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/data/site";
 
+const title = "Contact";
+const description = `Talk to the ${site.name} team about managing your property in ${site.city}.`;
+
 export const metadata: Metadata = {
-  alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact", images: ["/opengraph-image.jpg"] },
-  title: "Contact",
-  description: `Talk to the ${site.name} team about managing your property in ${site.city}.`,
+  title,
+  description,
+  ...pageMeta("/contact", title, description),
 };
 
 export default function ContactPage() {
