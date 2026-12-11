@@ -6,7 +6,7 @@ import { approach } from "@/data/about";
 export function Approach() {
   return (
     <Section tone="tint">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
         Our approach
       </p>
       <SectionHeading title="A process built around your community." />
@@ -22,7 +22,7 @@ export function Approach() {
             >
               {String(i + 1).padStart(2, "0")}
             </span>
-            <IconCmp size={36} weight="duotone" aria-hidden className="relative text-brand-mid" />
+            <IconCmp size={36} weight="duotone" aria-hidden className="relative text-brand-text" />
             <h3 className="relative mt-10 font-display text-2xl font-semibold tracking-tight">
               {title}
             </h3>

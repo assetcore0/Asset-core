@@ -21,7 +21,7 @@ export function ProblemRow({
 
   return (
     <div className="grid gap-5 border-t border-ink/15 py-8 lg:grid-cols-[3rem_1fr_3rem_1fr] lg:items-center lg:gap-6 lg:py-10">
-      <span className="font-display text-sm font-semibold tabular-nums tracking-[0.2em] text-brand-mid">
+      <span className="font-display text-sm font-semibold tabular-nums tracking-[0.2em] text-brand-text">
         {String(index + 1).padStart(2, "0")}
       </span>
 
@@ -44,7 +44,7 @@ export function ProblemRow({
         weight="bold"
         aria-hidden
         className={cn(
-          "hidden text-brand-mid lg:block lg:justify-self-center",
+          "hidden text-brand-text lg:block lg:justify-self-center",
           animated && "transition-opacity duration-500 delay-300",
           animated && (on ? "opacity-100" : "opacity-0"),
         )}
@@ -57,7 +57,7 @@ export function ProblemRow({
           animated && (on ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"),
         )}
       >
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-mid">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-text">
           <CheckCircle size={16} weight="fill" aria-hidden />
           How we handle it
         </p>

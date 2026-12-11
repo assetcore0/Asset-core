@@ -13,6 +13,8 @@
   --color-brand: #53b154;
   --color-brand-hover: #62c063;
   --color-brand-mid: #3f8f58;
+  /* Darker green for small text on light backgrounds (4.5:1+). brand-mid stays for icons and fills. */
+  --color-brand-text: #2c7443;
   --color-brand-deep: #012f22;
   --color-brand-deep-soft: #0a4030;
   --color-brand-tint: #e4f1e1;

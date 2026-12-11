@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     // Next 16 only serves the qualities listed here. 90 is used for the sharper Audience photos.
+    formats: ["image/avif", "image/webp"],
     qualities: [75, 90],
     // The source photos are at most 1600px wide, so larger sizes would only be upscaled copies.
     deviceSizes: [640, 750, 828, 1080, 1200, 1600],

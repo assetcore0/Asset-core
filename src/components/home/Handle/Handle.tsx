@@ -14,7 +14,7 @@ export function Handle() {
     <Section tone="tint">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
             What we handle
           </p>
           <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-5xl">
@@ -40,10 +40,10 @@ export function Handle() {
             >
               <article className="rounded-3xl border border-line bg-cream p-6 shadow-[0_-14px_30px_-20px_rgba(1,47,34,0.35)] md:p-8">
                 <div className="flex items-start justify-between gap-4">
-                  <span className="font-display text-sm font-semibold tabular-nums tracking-[0.2em] text-brand-mid">
+                  <span className="font-display text-sm font-semibold tabular-nums tracking-[0.2em] text-brand-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <IconCmp size={40} weight="duotone" aria-hidden className="text-brand-mid" />
+                  <IconCmp size={40} weight="duotone" aria-hidden className="text-brand-text" />
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight md:text-3xl">
                   {title}
@@ -56,7 +56,7 @@ export function Handle() {
                         size={18}
                         weight="fill"
                         aria-hidden
-                        className="mt-px shrink-0 text-brand-mid"
+                        className="mt-px shrink-0 text-brand-text"
                       />
                       {point}
                     </li>

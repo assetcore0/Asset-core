@@ -26,7 +26,7 @@ export default function SegmentsInteractive() {
                   onClick={() => setActive(i)}
                   className="flex w-full items-baseline gap-6 py-6 text-left"
                 >
-                  <span className="w-8 shrink-0 font-display text-sm font-semibold tabular-nums text-brand-mid">
+                  <span className="w-8 shrink-0 font-display text-sm font-semibold tabular-nums text-brand-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span
@@ -42,7 +42,7 @@ export default function SegmentsInteractive() {
                     weight="bold"
                     aria-hidden
                     className={cn(
-                      "ml-auto self-center text-brand-mid transition duration-300",
+                      "ml-auto self-center text-brand-text transition duration-300",
                       on ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0",
                     )}
                   />
@@ -82,6 +82,7 @@ export default function SegmentsInteractive() {
                 src={seg.image}
                 alt=""
                 fill
+                loading="lazy"
                 sizes="40vw"
                 className={cn(
                   "object-cover transition-transform duration-[1400ms] ease-out",

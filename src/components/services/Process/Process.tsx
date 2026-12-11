@@ -15,7 +15,7 @@ export function Process({
 }) {
   return (
     <Section tone="tint">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
         Our approach
       </p>
       <SectionHeading title={title} body={body} />

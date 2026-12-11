@@ -6,7 +6,7 @@ export function Day() {
     <Section>
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
             A day with Asset Core
           </p>
           <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-5xl">

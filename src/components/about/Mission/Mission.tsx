@@ -6,7 +6,7 @@ export function Mission() {
     <Section>
       <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20">
         <div>
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+          <p className="mb-6 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
             Our mission
           </p>
           <MissionText />

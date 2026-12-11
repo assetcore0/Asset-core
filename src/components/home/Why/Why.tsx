@@ -22,7 +22,6 @@ export function Why() {
         src="/brand/logo-mark.svg"
         unoptimized
         loading="eager"
-        fetchPriority="high"
         alt=""
         width={1600}
         height={1614}

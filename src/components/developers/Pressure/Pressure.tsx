@@ -7,7 +7,7 @@ export function Pressure() {
     <Section>
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
             The reality on the ground
           </p>
           <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-balance md:text-5xl">
@@ -25,7 +25,7 @@ export function Pressure() {
                 aria-hidden
                 className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out group-hover:scale-x-100"
               />
-              <span className="font-display text-sm font-semibold tabular-nums tracking-[0.2em] text-brand-mid">
+              <span className="font-display text-sm font-semibold tabular-nums tracking-[0.2em] text-brand-text">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight">

@@ -24,7 +24,10 @@ export function CtaButton() {
         <span className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/45 to-transparent animate-cta-shine motion-reduce:hidden" />
       </span>
 
-      <span className="relative">{site.ctaLabel}</span>
+      <span className="relative">
+        {site.ctaLabel}
+        <span className="sr-only"> (opens WhatsApp in a new tab)</span>
+      </span>
       <span className="relative grid size-12 place-items-center rounded-full bg-brand-deep text-cream transition duration-300 group-hover:bg-ink">
         <ArrowRight
           size={22}

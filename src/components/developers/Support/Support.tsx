@@ -56,6 +56,7 @@ export function Support() {
             <span>
               <span className="block font-display text-2xl font-semibold tracking-tight">
                 Talk about your project
+                <span className="sr-only"> (opens WhatsApp in a new tab)</span>
               </span>
               <span className="mt-2 block leading-relaxed text-ink/80">
                 Tell us the timeline and we will plan the readiness.

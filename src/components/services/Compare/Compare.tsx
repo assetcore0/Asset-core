@@ -11,7 +11,7 @@ function GoLink({ href, children }: { href: string; children: React.ReactNode })
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 font-semibold text-brand-deep transition hover:text-brand-mid"
+      className="group inline-flex items-center gap-2 font-semibold text-brand-deep transition hover:text-brand-text"
     >
       {children}
       <ArrowRight
@@ -28,7 +28,7 @@ function GoLink({ href, children }: { href: string; children: React.ReactNode })
 export function Compare() {
   return (
     <Section tone="tint">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
         Which one is for you?
       </p>
       <SectionHeading title="Two services, one standard." />
@@ -53,7 +53,7 @@ export function Compare() {
           <tbody>
             {compareRows.map((row) => (
               <tr key={row.label} className="border-t border-line align-top">
-                <th scope="row" className="p-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand-mid">
+                <th scope="row" className="p-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand-text">
                   {row.label}
                 </th>
                 <td className="p-6 leading-relaxed text-ink">{row.societies}</td>
@@ -84,7 +84,7 @@ export function Compare() {
             <dl className="mt-5 space-y-4">
               {compareRows.map((row) => (
                 <div key={row.label} className="border-t border-line pt-4">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-mid">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-text">
                     {row.label}
                   </dt>
                   <dd className="mt-1.5 leading-relaxed text-ink">{row[key]}</dd>

@@ -7,7 +7,7 @@ export function Clients() {
   if (clients.length === 0) return null;
   return (
     <Section tone="tint" className="!py-12 md:!py-16">
-      <p className="text-center text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+      <p className="text-center text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
         Trusted by
       </p>
       <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">

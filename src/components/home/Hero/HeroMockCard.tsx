@@ -14,7 +14,7 @@ const rows: { time: string; label: string; status: Status }[] = [
 
 function StatusIcon({ status }: { status: Status }) {
   if (status === "done") {
-    return <CheckCircle size={20} weight="fill" className="text-brand-mid" aria-hidden />;
+    return <CheckCircle size={20} weight="fill" className="text-brand-text" aria-hidden />;
   }
   if (status === "live") {
     return (
@@ -38,7 +38,7 @@ export function HeroMockCard({ className }: { className?: string }) {
     >
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-brand-mid">
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-brand-text">
             Today on site
           </p>
           <p className="font-display text-lg font-semibold">Property manager&rsquo;s day</p>

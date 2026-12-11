@@ -38,7 +38,6 @@ export function Footer() {
               src="/brand/logo-horizontal.svg"
               unoptimized
               loading="eager"
-              fetchPriority="high"
               alt={site.fullName}
               width={1800}
               height={400}

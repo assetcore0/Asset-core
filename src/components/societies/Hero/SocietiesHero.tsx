@@ -10,7 +10,11 @@ const lines = [
   { text: "its time back.", accent: true },
 ];
 
-const promises = ["Dedicated property manager", "One-stop solution", "Bye-law consultancy"];
+const promises = [
+  "Dedicated property manager",
+  "One-stop solution",
+  "Bye-law consultancy",
+];
 
 /** The only centred hero on the site. A night photo sits behind, drifting slowly on desktop only. */
 export function SocietiesHero() {
@@ -21,6 +25,7 @@ export function SocietiesHero() {
           src="/images/hero-society.jpg"
           alt=""
           fill
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover lg:animate-about-zoom"
         />
@@ -39,8 +44,8 @@ export function SocietiesHero() {
           className="mx-auto mt-7 max-w-5xl font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
         />
         <p className="mx-auto mt-7 max-w-[56ch] text-base leading-relaxed text-cream/80 md:text-lg">
-          A dedicated property manager for facilities, vendors and administration, so your society
-          runs smoothly every day.
+          A dedicated property manager for facilities, vendors and
+          administration, so your society runs smoothly every day.
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Button href={site.ctaHref} size="lg" arrow>

@@ -97,6 +97,7 @@ export function AudienceTabs() {
                   src={a.image}
                   alt={a.alt}
                   fill
+                  loading="lazy"
                   sizes="(min-width: 1024px) 480px, 100vw"
                   quality={90}
                   className={cn(

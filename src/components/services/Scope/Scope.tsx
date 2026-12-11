@@ -14,7 +14,7 @@ export function Scope({
 }) {
   return (
     <Section>
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
         What we manage
       </p>
       <SectionHeading

@@ -5,7 +5,7 @@ import { ProblemsSwitch } from "./ProblemsSwitch";
 export function Problems() {
   return (
     <Section>
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
         The reality on the ground
       </p>
       <SectionHeading

@@ -73,7 +73,7 @@ export function ContactForm() {
           transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.15 }}
           className="inline-block"
         >
-          <CheckCircle size={56} weight="fill" className="text-brand-mid" aria-hidden />
+          <CheckCircle size={56} weight="fill" className="text-brand-text" aria-hidden />
         </motion.span>
         <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight md:text-4xl">
           Thank you, {values.name.split(" ")[0]}.

@@ -34,7 +34,7 @@ export function ScopeItems({
             size={20}
             weight="bold"
             aria-hidden
-            className={cn("mt-0.5 shrink-0", dark ? "text-brand" : "text-brand-mid")}
+            className={cn("mt-0.5 shrink-0", dark ? "text-brand" : "text-brand-text")}
           />
           <span className={dark ? "text-cream/90" : "text-ink"}>{item}</span>
         </li>
