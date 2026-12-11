@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Urbanist } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Preloader } from "@/components/layout/Preloader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/data/site";
@@ -27,6 +29,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: site.fullName,
+  // Google Search Console ownership (the same code is also served as a file in /public).
+  verification: { google: "SZrwUuBULWqmTPJVOExzckHxPNYhBjID2ymxBes6s-s" },
   robots: {
     index: true,
     follow: true,
@@ -107,6 +111,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={structuredData} />
         <Preloader />
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
