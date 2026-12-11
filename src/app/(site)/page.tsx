@@ -1,3 +1,4 @@
+import { ogImage } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Clients } from "@/components/home/Clients/Clients";
 import { Audience } from "@/components/home/Audience/Audience";
@@ -10,6 +11,7 @@ import { Why } from "@/components/home/Why/Why";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", images: [ogImage] },
 };
 
 export default function HomePage() {
