@@ -47,6 +47,14 @@ export function Button({
     </>
   );
 
+  if (href && /^https?:\/\//.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {content}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
   if (href) {
     return (
       <Link href={href} className={classes}>

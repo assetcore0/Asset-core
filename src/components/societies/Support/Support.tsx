@@ -25,7 +25,7 @@ const glow =
 export function Support() {
   return (
     <Section tone="tint">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
         How we support your society
       </p>
       <SectionHeading title="One partner for everything the committee carries." />
@@ -49,6 +49,7 @@ export function Support() {
                     src="/images/property-manager.jpg"
                     alt=""
                     fill
+                    loading="lazy"
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="-z-10 object-cover"
                   />
@@ -68,7 +69,7 @@ export function Support() {
                 <span
                   className={cn(
                     "grid size-12 place-items-center rounded-2xl",
-                    big ? "bg-brand text-ink" : "bg-brand-tint text-brand-mid",
+                    big ? "bg-brand text-ink" : "bg-brand-tint text-brand-text",
                     !big && "transition duration-300 group-hover:bg-brand group-hover:text-ink",
                     big && "absolute left-0 top-0",
                   )}

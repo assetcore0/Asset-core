@@ -14,7 +14,7 @@ export function ReadinessItems({ done }: { done: number }) {
     <>
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-brand-mid">
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-brand-text">
             Possession readiness
           </p>
           <p className="font-display text-lg font-semibold">Before day one</p>

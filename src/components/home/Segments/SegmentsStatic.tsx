@@ -21,6 +21,7 @@ export function SegmentsStatic() {
                 src={seg.image}
                 alt=""
                 fill
+                loading="lazy"
                 sizes="(min-width: 640px) 50vw, 100vw"
                 className="object-cover"
               />
@@ -34,7 +35,7 @@ export function SegmentsStatic() {
             )}
           </div>
           <div className="p-5">
-            <p className="text-xs font-semibold tabular-nums tracking-[0.2em] text-brand-mid">
+            <p className="text-xs font-semibold tabular-nums tracking-[0.2em] text-brand-text">
               {String(i + 1).padStart(2, "0")}
             </p>
             <h3 className="mt-1 font-display text-xl font-semibold tracking-tight">{seg.title}</h3>

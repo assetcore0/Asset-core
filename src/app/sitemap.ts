@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
-
-const paths = ["/", "/about", "/services", "/services/societies", "/services/developers", "/contact"];
+import { abs, lastModified, pages } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({
-    url: `${site.url}${path}`,
+  return pages.map((p) => ({
+    url: abs(p.path),
+    lastModified,
     changeFrequency: "monthly",
-    priority: path === "/" ? 1 : 0.7,
+    priority: p.priority,
   }));
 }

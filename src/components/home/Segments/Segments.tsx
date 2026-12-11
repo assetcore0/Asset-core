@@ -5,7 +5,7 @@ import { SegmentsSwitch } from "./SegmentsSwitch";
 export function Segments() {
   return (
     <Section>
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
         Who we serve
       </p>
       <SectionHeading

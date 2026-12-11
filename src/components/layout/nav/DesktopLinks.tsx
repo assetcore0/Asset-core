@@ -135,7 +135,7 @@ export function DesktopLinks() {
                             onClick={() => setMenuOpen(false)}
                             className="group flex items-center gap-4 rounded-2xl p-3 transition hover:bg-brand-tint"
                           >
-                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-mid transition group-hover:bg-brand group-hover:text-ink">
+                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-text transition group-hover:bg-brand group-hover:text-ink">
                               <ChildIcon size={22} weight="duotone" aria-hidden />
                             </span>
                             <span className="flex-1">
@@ -148,7 +148,7 @@ export function DesktopLinks() {
                               size={18}
                               weight="bold"
                               aria-hidden
-                              className="text-brand-mid opacity-0 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+                              className="text-brand-text opacity-0 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
                             />
                           </Link>
                         </li>
@@ -158,7 +158,7 @@ export function DesktopLinks() {
                       <Link
                         href={item.href}
                         onClick={() => setMenuOpen(false)}
-                        className="text-sm font-semibold text-brand-deep transition hover:text-brand-mid"
+                        className="text-sm font-semibold text-brand-deep transition hover:text-brand-text"
                       >
                         View all services
                       </Link>

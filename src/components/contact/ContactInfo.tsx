@@ -34,8 +34,8 @@ function Detail({
 
 /** Contact details and what happens after sending. Empty details are left out. Sticky on desktop. */
 export function ContactInfo() {
-  const { phone, email, address } = site.contact;
-  const hasDirect = Boolean(phone || email);
+  const { people, email, address } = site.contact;
+  const hasDirect = Boolean(people.length || email);
 
   return (
     <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
@@ -45,13 +45,13 @@ export function ContactInfo() {
           <Detail icon={MapPin} label="Location">
             {address || `${site.city}, ${site.region}`}
           </Detail>
-          {phone && (
-            <Detail icon={Phone} label="Call">
-              <a href={`tel:${phone}`} className="underline-offset-4 hover:underline">
-                {phone}
+          {people.map((p) => (
+            <Detail key={p.phone} icon={Phone} label={p.name}>
+              <a href={`tel:${p.phone}`} className="underline-offset-4 hover:underline">
+                {p.display}
               </a>
             </Detail>
-          )}
+          ))}
           {email && (
             <Detail icon={EnvelopeSimple} label="Email">
               <a href={`mailto:${email}`} className="break-all underline-offset-4 hover:underline">

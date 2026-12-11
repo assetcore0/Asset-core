@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -45,8 +44,10 @@ export function Support() {
 
         {/* Sixth tile: the way in. */}
         <li>
-          <Link
+          <a
             href={site.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group flex h-full min-h-[17rem] flex-col justify-between rounded-3xl bg-brand p-7 text-ink transition duration-300 hover:bg-brand-hover md:p-8"
           >
             <span className="grid size-11 place-items-center rounded-full bg-brand-deep text-cream transition duration-300 group-hover:rotate-45">
@@ -55,12 +56,13 @@ export function Support() {
             <span>
               <span className="block font-display text-2xl font-semibold tracking-tight">
                 Talk about your project
+                <span className="sr-only"> (opens WhatsApp in a new tab)</span>
               </span>
               <span className="mt-2 block leading-relaxed text-ink/80">
                 Tell us the timeline and we will plan the readiness.
               </span>
             </span>
-          </Link>
+          </a>
         </li>
       </ul>
     </Section>

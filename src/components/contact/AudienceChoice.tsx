@@ -43,7 +43,7 @@ export function AudienceChoice({
                 "hover:border-brand-mid active:scale-[0.98]",
                 "peer-checked:border-brand-deep peer-checked:bg-brand-deep peer-checked:text-cream",
                 "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-mid",
-                "[&_svg]:text-brand-mid peer-checked:[&_svg]:text-brand",
+                "[&_svg]:text-brand-text peer-checked:[&_svg]:text-brand",
               )}
             >
               <IconCmp size={24} weight="duotone" aria-hidden className="shrink-0" />

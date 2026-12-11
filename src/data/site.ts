@@ -9,13 +9,22 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://core-one.vercel.app",
   city: "Pune",
   region: "Maharashtra",
-  // TODO: add real contact details. Empty values are hidden on the site.
+  // Empty values are hidden on the site.
   contact: {
-    phone: "",
+    /** Primary number in dialling form: used for tel: links and structured data. */
+    phone: "+919970182919",
     email: "",
     address: "",
+    /** The two people clients can call, shown in the footer and on the Contact page. */
+    people: [
+      { name: "Pratap Gujar", phone: "+919970182919", display: "+91 99701 82919" },
+      { name: "Swapnil Bora", phone: "+919890029291", display: "+91 98900 29291" },
+    ],
   },
   /** One label for every "contact us" action across the site. */
   ctaLabel: "Book a consultation",
-  ctaHref: "/contact",
+  /** The consultation button opens WhatsApp with the primary number (digits only for wa.me). */
+  ctaHref:
+    "https://wa.me/919970182919?text=" +
+    encodeURIComponent("Hello Asset Core, I would like to book a consultation."),
 } as const;

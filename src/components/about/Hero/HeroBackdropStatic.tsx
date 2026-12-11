@@ -10,6 +10,7 @@ export function HeroBackdropStatic() {
         src={first.src}
         alt=""
         fill
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover"
       />

@@ -33,4 +33,4 @@ export function Field({
 }
 
 export const inputClass =
-  "w-full rounded-2xl border border-ink/20 bg-white px-4 py-3.5 text-base text-ink transition placeholder:text-ink/40 hover:border-ink/40 focus-visible:border-brand-mid focus-visible:outline-2 focus-visible:outline-brand-mid aria-[invalid=true]:border-red-700";
+  "w-full rounded-2xl border border-ink/20 bg-white px-4 py-3.5 text-base text-ink transition placeholder:text-ink/60 hover:border-ink/40 focus-visible:border-brand-mid focus-visible:outline-2 focus-visible:outline-brand-mid aria-[invalid=true]:border-red-700";

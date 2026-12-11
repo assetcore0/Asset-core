@@ -22,7 +22,7 @@ const row = {
  */
 export function MobileMenu({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
   const pathname = usePathname();
-  const { phone } = site.contact;
+  const [primary] = site.contact.people;
 
   return (
     <AnimatePresence>
@@ -98,13 +98,9 @@ export function MobileMenu({ open, onNavigate }: { open: boolean; onNavigate: ()
                 </Button>
               </div>
               <p className="mt-5 text-center text-sm text-cream/60">
-                {phone ? (
-                  <a href={`tel:${phone}`} className="text-cream/90">
-                    {phone}
-                  </a>
-                ) : (
-                  `${site.city}, ${site.region}`
-                )}
+                <a href={`tel:${primary.phone}`} className="text-cream/90">
+                  {primary.display}
+                </a>
               </p>
             </motion.div>
           </div>

@@ -14,6 +14,7 @@ export function Pillars() {
               src="/images/possession.jpg"
               alt="Buyers reviewing a possession checklist"
               fill
+              loading="lazy"
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
@@ -24,7 +25,7 @@ export function Pillars() {
         </div>
 
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-mid">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-brand-text">
             Excellence happens on the ground
           </p>
           <SectionHeading

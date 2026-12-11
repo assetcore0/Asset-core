@@ -16,8 +16,8 @@ export function Hero() {
             Effortless management. Better community living.
           </h1>
           <p className="mt-6 max-w-[48ch] text-base leading-relaxed text-cream/80 md:text-lg">
-            One accountable team for housing societies, developers and commercial properties
-            across Pune.
+            One accountable team for housing societies, developers and
+            commercial properties across Pune.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button href={site.ctaHref} size="lg" arrow>
@@ -40,6 +40,7 @@ export function Hero() {
               src="/images/hero-society.jpg"
               alt="Residential towers managed by Asset Core"
               fill
+              fetchPriority="high"
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />

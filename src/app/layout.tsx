@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Urbanist } from "next/font/google";
 import { Preloader } from "@/components/layout/Preloader";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/data/site";
+import { abs } from "@/lib/seo";
 import "./globals.css";
 
 const urbanist = Urbanist({
@@ -16,8 +18,28 @@ const manrope = Manrope({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#012f22",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  applicationName: site.fullName,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  keywords: [
+    "property management Pune",
+    "housing society management",
+    "facility management Pune",
+    "developer handover",
+    "pre-possession management",
+    "society maintenance",
+  ],
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -33,27 +55,56 @@ export const metadata: Metadata = {
   description: site.description,
 };
 
+const orgId = `${site.url}/#organization`;
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: site.fullName,
-  url: site.url,
-  description: site.description,
-  areaServed: site.city,
-  address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: "IN" },
-  ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
-  ...(site.contact.email ? { email: site.contact.email } : {}),
+  "@graph": [
+    {
+      "@type": ["ProfessionalService", "LocalBusiness"],
+      "@id": orgId,
+      name: site.fullName,
+      alternateName: site.name,
+      slogan: site.tagline,
+      url: site.url,
+      logo: abs("/icon.png"),
+      image: abs("/opengraph-image.jpg"),
+      description: site.description,
+      areaServed: { "@type": "City", name: site.city },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.city,
+        addressRegion: site.region,
+        addressCountry: "IN",
+        ...(site.contact.address ? { streetAddress: site.contact.address } : {}),
+      },
+      ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+      ...(site.contact.email ? { email: site.contact.email } : {}),
+      contactPoint: site.contact.people.map((p) => ({
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        name: p.name,
+        telephone: p.phone,
+        areaServed: "IN",
+        availableLanguage: ["English", "Hindi", "Marathi"],
+      })),
+      knowsAbout: ["Property management", "Facility management", "Housing society administration", "Pre-possession readiness"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.fullName,
+      inLanguage: "en-IN",
+      publisher: { "@id": orgId },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${urbanist.variable} ${manrope.variable}`}>
+    <html lang="en-IN" className={`${urbanist.variable} ${manrope.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <script
-          type="application/ld+json"
-          // "<" is escaped so the data can never close the script tag.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={structuredData} />
         <Preloader />
         {children}
       </body>
