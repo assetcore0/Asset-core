@@ -19,7 +19,8 @@ export function Why() {
     <Section tone="deep" className="relative overflow-hidden">
       {/* The logo's three bars, large and faint. Left out on small screens. */}
       <Image
-        src="/brand/logo-mark.png"
+        src="/brand/logo-mark.svg"
+        unoptimized
         loading="eager"
         fetchPriority="high"
         alt=""

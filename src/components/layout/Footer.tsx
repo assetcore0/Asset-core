@@ -35,7 +35,8 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 md:gap-x-10 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Image
-              src="/brand/logo-horizontal.png"
+              src="/brand/logo-horizontal.svg"
+              unoptimized
               loading="eager"
               fetchPriority="high"
               alt={site.fullName}

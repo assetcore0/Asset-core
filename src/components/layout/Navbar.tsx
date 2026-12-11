@@ -74,7 +74,8 @@ export function Navbar() {
             <Link href="/" onClick={closeMenu} aria-label={`${site.fullName}, home`}>
               {/* Phones get just the icon. From 640px up the full logo with its tagline. */}
               <Image
-                src="/brand/logo-mark.png"
+                src="/brand/logo-mark.svg"
+                unoptimized
                 alt=""
                 width={1600}
                 height={1614}
@@ -83,7 +84,8 @@ export function Navbar() {
                 className="h-10 w-auto sm:hidden"
               />
               <Image
-                src="/brand/logo-horizontal.png"
+                src="/brand/logo-horizontal.svg"
+                unoptimized
                 loading="eager"
                 fetchPriority="high"
                 alt={site.fullName}
