@@ -71,7 +71,19 @@ export function Navbar() {
               scrolled ? "h-14 lg:h-[68px]" : "h-16 lg:h-[76px]",
             )}
           >
-            <Link href="/" onClick={closeMenu} aria-label={`${site.fullName}, home`}>
+            <Link
+              href="/"
+              onClick={(e) => {
+                closeMenu();
+                // Already on the home page: a normal link does nothing, so scroll to the top ourselves.
+                if (pathname === "/") {
+                  e.preventDefault();
+                  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+                }
+              }}
+              aria-label={`${site.fullName}, home`}
+            >
               {/* Phones get just the icon. From 640px up the full logo with its tagline. */}
               <Image
                 src="/brand/logo-mark.svg"
@@ -102,9 +114,12 @@ export function Navbar() {
             <DesktopLinks />
 
             <div className="flex items-center gap-2">
-              <Button href={site.ctaHref} arrow className="hidden sm:inline-flex">
-                {site.ctaLabel}
-              </Button>
+              {/* Desktop only. Below 1024px the button lives inside the menu. */}
+              <div className="hidden lg:block">
+                <Button href={site.ctaHref} arrow>
+                  {site.ctaLabel}
+                </Button>
+              </div>
               <MenuToggle
                 open={menuOpen}
                 onClick={() => setOpenAt(menuOpen ? null : pathname)}
