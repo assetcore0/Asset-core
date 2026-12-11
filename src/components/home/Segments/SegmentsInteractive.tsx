@@ -82,7 +82,7 @@ export default function SegmentsInteractive() {
                 src={seg.image}
                 alt=""
                 fill
-                loading="lazy"
+                fetchPriority="high"
                 sizes="40vw"
                 className={cn(
                   "object-cover transition-transform duration-[1400ms] ease-out",

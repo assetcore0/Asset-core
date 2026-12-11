@@ -19,7 +19,7 @@ export default function ManifestoBackdropMotion() {
           src="/images/hero-society.jpg"
           alt=""
           fill
-          loading="lazy"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover opacity-25"
         />
