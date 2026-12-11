@@ -14,7 +14,6 @@ export function Pillars() {
               src="/images/possession.jpg"
               alt="Buyers reviewing a possession checklist"
               fill
-              loading="lazy"
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />

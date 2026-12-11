@@ -4,8 +4,7 @@ import { blur } from "@/data/blur";
 /**
  * Drop-in replacement for next/image.
  * - Every photo loads eagerly, so on a slow connection the photos are requested straight away instead of
- *   waiting until they scroll into view (no blank gaps). Priority stays automatic, so they do not compete
- *   with the first screen; pass `fetchPriority="high"` on each page's hero (LCP) image only.
+ *   waiting until they scroll into view (no blank gaps). Hero and Gemini photos also set fetchPriority="high".
  * - For every photo listed in data/blur.ts it adds a tiny blurred preview, shown instantly while the
  *   real photo loads. Photos not in the list behave as normal.
  * Pass `loading="lazy"` to opt out for a specific image.

@@ -49,7 +49,6 @@ export function Support() {
                     src="/images/property-manager.jpg"
                     alt=""
                     fill
-                    loading="lazy"
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     className="-z-10 object-cover"
                   />

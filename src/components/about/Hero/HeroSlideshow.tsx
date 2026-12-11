@@ -28,6 +28,7 @@ export default function HeroSlideshow() {
             src={slide.src}
             alt=""
             fill
+            fetchPriority="high"
             sizes="100vw"
             className="animate-about-zoom object-cover"
           />

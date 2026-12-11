@@ -21,7 +21,7 @@ export function SegmentsStatic() {
                 src={seg.image}
                 alt=""
                 fill
-                loading="lazy"
+                fetchPriority="high"
                 sizes="(min-width: 640px) 50vw, 100vw"
                 className="object-cover"
               />
