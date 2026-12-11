@@ -192,7 +192,7 @@ export function Preloader() {
               transition={{ duration: 0.8, delay: 0.15 + i * 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
               <Image
-                src="/brand/logo-icon.png"
+                src="/brand/logo-mark.png"
                 alt=""
                 fill
                 sizes="112px"

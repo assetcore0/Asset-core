@@ -19,12 +19,12 @@ export function Why() {
     <Section tone="deep" className="relative overflow-hidden">
       {/* The logo's three bars, large and faint. Left out on small screens. */}
       <Image
-        src="/brand/logo-icon.png"
+        src="/brand/logo-mark.png"
         loading="eager"
         fetchPriority="high"
         alt=""
-        width={213}
-        height={200}
+        width={1600}
+        height={1614}
         aria-hidden
         className="pointer-events-none absolute -bottom-10 -right-10 hidden w-[28rem] opacity-[0.07] lg:block"
       />

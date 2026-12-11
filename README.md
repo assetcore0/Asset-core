@@ -59,7 +59,7 @@ Page copy lives in `src/data/`, so most text changes do not require touching com
 
 - **Contact details:** `site.contact` in `src/data/site.ts` is empty. Empty values are hidden in the UI until real phone, email and address are added.
 - **Contact form backend:** the form in `src/components/forms/ContactForm.tsx` is frontend-only and does not submit anywhere yet.
-- **Logo:** `public/brand/` holds raster PNGs. Replace them with an SVG when available.
+- **Logo:** `public/brand/` holds the official logo as SVG (vector) and PNG: `logo-horizontal`, `logo-vertical`, `logo-mark`, `logo-name`, plus `logo-mark-dark` (on a dark tile, used for the app icon). Source PDFs came from the brand folder.
 - **Brand colour:** the mid-green `#3F8F58` in `src/app/globals.css` is an estimate and should be confirmed against the brand palette.
 
 ## Notes for contributors

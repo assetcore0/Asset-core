@@ -12,7 +12,7 @@ export default function NotFound() {
         style={{ background: "radial-gradient(circle, rgba(83,177,84,0.16), transparent 65%)" }}
       />
       <Link href="/" aria-label="Asset Core, home" className="relative mb-8 sm:mb-10">
-        <Image src="/brand/logo.png" alt="" width={903} height={201} loading="eager" fetchPriority="high" className="h-10 w-auto" />
+        <Image src="/brand/logo-horizontal.png" alt="" width={1800} height={400} loading="eager" fetchPriority="high" className="h-10 w-auto" />
       </Link>
       <p className="relative font-display text-[7rem] font-semibold leading-none tracking-tight text-brand sm:text-[10rem]">
         404

@@ -27,7 +27,7 @@ const linkClass =
   "relative inline-block py-1.5 text-cream/70 transition-colors hover:text-cream after:absolute after:bottom-0.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100";
 
 export function Footer() {
-  const { phone, email, address } = site.contact;
+  const { people, email, address } = site.contact;
   return (
     <footer className="on-deep relative overflow-hidden rounded-t-[2rem] bg-brand-deep text-cream md:rounded-t-[3rem]">
       <Container className="pt-14 md:pt-20">
@@ -35,12 +35,12 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 md:gap-x-10 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Image
-              src="/brand/logo.png"
+              src="/brand/logo-horizontal.png"
               loading="eager"
               fetchPriority="high"
               alt={site.fullName}
-              width={903}
-              height={201}
+              width={1800}
+              height={400}
               className="h-10 w-auto"
             />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/70">
@@ -74,14 +74,18 @@ export function Footer() {
                 <MapPin size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden />
                 {address || `${site.city}, ${site.region}`}
               </li>
-              {phone && (
-                <li className="flex items-start gap-2.5">
+              {people.map((p) => (
+                <li key={p.phone} className="flex items-start gap-2.5">
                   <Phone size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden />
-                  <a href={`tel:${phone}`} className="transition hover:text-cream">
-                    {phone}
-                  </a>
+                  <span>
+                    {p.name}
+                    <br />
+                    <a href={`tel:${p.phone}`} className="text-cream transition hover:text-brand">
+                      {p.display}
+                    </a>
+                  </span>
                 </li>
-              )}
+              ))}
               {email && (
                 <li className="flex items-start gap-2.5">
                   <EnvelopeSimple size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden />

@@ -1,3 +1,4 @@
+import { Clients } from "@/components/home/Clients/Clients";
 import { Audience } from "@/components/home/Audience/Audience";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Handle } from "@/components/home/Handle/Handle";
@@ -11,6 +12,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Segments />
+      <Clients />
       <Handle />
       <Audience />
       <Problems />
