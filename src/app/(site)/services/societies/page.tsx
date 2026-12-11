@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs, servicePage } from "@/lib/seo";
 import type { Metadata } from "next";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Process } from "@/components/services/Process/Process";
@@ -8,6 +10,8 @@ import { Support } from "@/components/societies/Support/Support";
 import { societyManage, societyProcess } from "@/data/societies";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/societies" },
+  openGraph: { url: "/services/societies", images: ["/opengraph-image.jpg"] },
   title: "Property management for housing societies",
   description:
     "A dedicated property manager for facilities, vendors and administration in housing societies.",
@@ -16,6 +20,8 @@ export const metadata: Metadata = {
 export default function SocietiesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs("/services/societies")} />
+      <JsonLd data={servicePage("/services/societies", metadata)} />
       <SocietiesHero />
       <Support />
       <Day />

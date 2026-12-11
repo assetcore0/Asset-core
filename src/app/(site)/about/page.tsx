@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs } from "@/lib/seo";
 import type { Metadata } from "next";
 import { AboutHero } from "@/components/about/Hero/AboutHero";
 import { Approach } from "@/components/about/Approach/Approach";
@@ -10,6 +12,8 @@ import { CtaBanner } from "@/components/sections/CtaBanner";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
+  openGraph: { url: "/about", images: ["/opengraph-image.jpg"] },
   title: "About",
   description: `${site.fullName} is a ${site.city}-based integrated facility management company.`,
 };
@@ -17,6 +21,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs("/about")} />
       <AboutHero />
       <Mission />
       <Ticker />

@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbs, servicePage } from "@/lib/seo";
 import type { Metadata } from "next";
 import { DevelopersHero } from "@/components/developers/Hero/DevelopersHero";
 import { Pillars } from "@/components/developers/Pillars/Pillars";
@@ -9,6 +11,8 @@ import { Scope } from "@/components/services/Scope/Scope";
 import { developerManage, developerProcess } from "@/data/developers";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services/developers" },
+  openGraph: { url: "/services/developers", images: ["/opengraph-image.jpg"] },
   title: "Pre-possession management for developers",
   description:
     "Operational readiness, a dedicated manager and a clean handover for new residential and commercial projects.",
@@ -17,6 +21,8 @@ export const metadata: Metadata = {
 export default function DevelopersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs("/services/developers")} />
+      <JsonLd data={servicePage("/services/developers", metadata)} />
       <DevelopersHero />
       <Pressure />
       <Support />
