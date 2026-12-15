@@ -19,11 +19,11 @@ export default function HomePage() {
     <>
       <Hero />
       <Segments />
-      <Clients />
       <Handle />
       <Audience />
       <Problems />
       <Why />
+      <Clients />
       <CtaBanner />
     </>
   );
